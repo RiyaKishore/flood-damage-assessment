@@ -1,0 +1,63 @@
+<div class="header-row">
+  <div>
+    <h2 class="page-title">My Assessments</h2>
+    <p class="page-subtitle">Site visits captured by {{ assessor.name() || 'you' }}</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-state">
+    <mat-progress-spinner diameter="32" mode="indeterminate" />
+    <span>Loading assessments...</span>
+  </div>
+} @else if (error()) {
+  <div class="empty-state error">
+    <div class="empty-icon"><mat-icon>cloud_off</mat-icon></div>
+    <h3>Couldn't load assessments</h3>
+    <p>{{ error() }}</p>
+  </div>
+} @else if (!assessor.name()) {
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>badge</mat-icon></div>
+    <h3>Set your assessor name</h3>
+    <p>Enter your name on a site visit form so your assessments can be found here.</p>
+    <a mat-raised-button color="primary" routerLink="/assessments/new">
+      <mat-icon>add_circle</mat-icon>
+      Start a Site Visit
+    </a>
+  </div>
+} @else if (assessments().length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><mat-icon>photo_camera</mat-icon></div>
+    <h3>No assessments yet</h3>
+    <p>Head out to a site and capture your first flood damage assessment.</p>
+    <a mat-raised-button color="primary" routerLink="/assessments/new">
+      <mat-icon>add_circle</mat-icon>
+      Start a Site Visit
+    </a>
+  </div>
+} @else {
+  <div class="assessment-cards">
+    @for (a of assessments(); track a.id) {
+      <a class="card-link" [routerLink]="['/assessments', a.id]">
+        <mat-card class="assessment-card">
+          @if (thumbnailUrl(a); as thumb) {
+            <img [src]="thumb" class="thumb" alt="Farm photo" />
+          } @else {
+            <div class="thumb placeholder"><mat-icon>photo_camera</mat-icon></div>
+          }
+          <div class="card-body">
+            <div class="card-header">
+              <strong>{{ a.address || 'No address entered' }}</strong>
+              <app-condition-chip [condition]="a.condition" />
+            </div>
+            <div class="card-meta">
+              <span><mat-icon inline>pets</mat-icon> {{ a.totalChickens }} chickens</span>
+              <span>{{ a.capturedAtUtc | date: 'short' }}</span>
+            </div>
+          </div>
+        </mat-card>
+      </a>
+    }
+  </div>
+}

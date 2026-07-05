@@ -1,0 +1,50 @@
+<div class="header-row">
+  <div>
+    <h2 class="page-title">Server Records</h2>
+    <p class="subtitle">All assessments synced from every assessor's device — the municipality's consolidated view.</p>
+  </div>
+  <button mat-icon-button matTooltip="Refresh" (click)="refresh()" [disabled]="loading()">
+    <mat-icon>refresh</mat-icon>
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="loading-state">
+    <mat-progress-spinner diameter="32" mode="indeterminate" />
+    <span>Loading server records...</span>
+  </div>
+} @else if (error()) {
+  <div class="empty-state error">
+    <mat-icon>cloud_off</mat-icon>
+    <p>{{ error() }}</p>
+  </div>
+} @else if (records().length === 0) {
+  <div class="empty-state">
+    <mat-icon>dns</mat-icon>
+    <p>No synced records yet.</p>
+  </div>
+} @else {
+  <div class="record-cards">
+    @for (r of records(); track r.id) {
+      <div class="record-card" [class]="r.condition.toLowerCase()">
+        <div class="record-header">
+          <strong>{{ r.address }}</strong>
+          <app-condition-chip [condition]="r.condition" />
+        </div>
+        <div class="record-meta">
+          <span><mat-icon inline>place</mat-icon>{{ r.latitude }}, {{ r.longitude }}</span>
+          <span><mat-icon inline>pets</mat-icon>{{ r.totalChickens }} chickens</span>
+          <span><mat-icon inline>badge</mat-icon>{{ r.assessorName || 'Unknown assessor' }}</span>
+          <span><mat-icon inline>schedule</mat-icon>{{ r.capturedAtUtc | date: 'medium' }}</span>
+        </div>
+        @if (r.photos.length > 0) {
+          <div class="record-photos">
+            @for (p of r.photos; track p.id) {
+              <img [src]="photoUrl(p.id)" alt="Farm photo" />
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

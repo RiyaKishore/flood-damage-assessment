@@ -1,0 +1,98 @@
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-title { margin: 4px 0 2px; font-weight: 700; }
+
+.subtitle {
+  color: var(--app-text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  color: var(--app-text-muted);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--app-text-muted);
+  background: white;
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-sm);
+
+  mat-icon { font-size: 36px; height: 36px; width: 36px; color: rgba(0, 0, 0, 0.25); margin-bottom: 8px; }
+  p { margin: 0; }
+
+  &.error mat-icon { color: var(--app-bad, #c62828); }
+}
+
+.record-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-card {
+  background: white;
+  border-left: 4px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--app-shadow-sm);
+  transition: box-shadow 0.18s ease;
+
+  &:hover { box-shadow: var(--app-shadow-md); }
+
+  &.good { border-left-color: var(--app-good, #1e8e5a); }
+  &.moderate { border-left-color: var(--app-moderate, #b5650a); }
+  &.bad { border-left-color: var(--app-bad, #c62828); }
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+  margin-top: 6px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  mat-icon { font-size: 15px; height: 15px; width: 15px; }
+}
+
+.record-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--app-radius-sm);
+  }
+}

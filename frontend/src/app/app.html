@@ -1,0 +1,25 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <div class="brand">
+    <mat-icon class="brand-icon">water_drop</mat-icon>
+    <span class="app-title">Flood Damage Assessment</span>
+  </div>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>
+
+<nav class="bottom-nav">
+  <a routerLink="/assessments" routerLinkActive="active" class="nav-link">
+    <span class="nav-icon"><mat-icon>list_alt</mat-icon></span>
+    <span>My Assessments</span>
+  </a>
+  <a routerLink="/assessments/new" routerLinkActive="active" class="nav-link">
+    <span class="nav-icon"><mat-icon>add_circle</mat-icon></span>
+    <span>New Site Visit</span>
+  </a>
+  <a routerLink="/server-records" routerLinkActive="active" class="nav-link">
+    <span class="nav-icon"><mat-icon>dns</mat-icon></span>
+    <span>Server Records</span>
+  </a>
+</nav>

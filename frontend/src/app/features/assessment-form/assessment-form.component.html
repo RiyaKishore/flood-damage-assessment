@@ -1,0 +1,104 @@
+<h2 class="page-title">{{ editingId() ? 'Edit Site Visit' : 'New Site Visit' }}</h2>
+<p class="page-subtitle">Capture the details of this flood damage assessment</p>
+
+@if (loadError()) {
+  <p class="field-error"><mat-icon>error_outline</mat-icon>{{ loadError() }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" class="assessment-form">
+  <section class="form-section">
+    <h3 class="section-title"><mat-icon>place</mat-icon> Location</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Address</mat-label>
+      <input matInput formControlName="address" placeholder="e.g. 142 Coop Rd, Marshall, NC" />
+    </mat-form-field>
+
+    <div class="location-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Latitude</mat-label>
+        <input matInput type="number" step="any" formControlName="latitude" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Longitude</mat-label>
+        <input matInput type="number" step="any" formControlName="longitude" />
+      </mat-form-field>
+    </div>
+
+    <button mat-stroked-button type="button" class="gps-btn" (click)="useCurrentLocation()" [disabled]="locating()">
+      <mat-icon>my_location</mat-icon>
+      {{ locating() ? 'Getting location...' : 'Use Current GPS Location' }}
+    </button>
+    @if (locationError()) {
+      <p class="field-error"><mat-icon>error_outline</mat-icon>{{ locationError() }}</p>
+    }
+  </section>
+
+  <section class="form-section">
+    <h3 class="section-title"><mat-icon>fact_check</mat-icon> Farm Condition</h3>
+
+    <div class="field-group">
+      <mat-button-toggle-group formControlName="condition" class="condition-toggle">
+        <mat-button-toggle [value]="FarmCondition.Good" class="good">
+          <mat-icon>check_circle</mat-icon> Good
+        </mat-button-toggle>
+        <mat-button-toggle [value]="FarmCondition.Moderate" class="moderate">
+          <mat-icon>warning</mat-icon> Moderate
+        </mat-button-toggle>
+        <mat-button-toggle [value]="FarmCondition.Bad" class="bad">
+          <mat-icon>dangerous</mat-icon> Bad
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Total Number of Chickens</mat-label>
+      <input matInput type="number" min="0" formControlName="totalChickens" />
+      <mat-icon matPrefix>pets</mat-icon>
+    </mat-form-field>
+  </section>
+
+  <section class="form-section">
+    <h3 class="section-title"><mat-icon>edit_note</mat-icon> Details</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Assessor Name</mat-label>
+      <input matInput formControlName="assessorName" placeholder="Your name (remembered on this device)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Notes (optional)</mat-label>
+      <textarea matInput rows="3" formControlName="notes" placeholder="Additional observations..."></textarea>
+    </mat-form-field>
+  </section>
+
+  <section class="form-section">
+    <h3 class="section-title"><mat-icon>photo_camera</mat-icon> Photos</h3>
+
+    <div class="photo-grid">
+      @for (photo of photos(); track photo.id) {
+        <div class="photo-thumb">
+          <img [src]="photo.previewUrl" alt="Farm photo" />
+          <button mat-icon-button type="button" class="remove-btn" (click)="removePhoto(photo.id)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <label class="photo-add">
+        <mat-icon>add_a_photo</mat-icon>
+        <span>Add</span>
+        <input type="file" accept="image/*" capture="environment" multiple hidden (change)="onPhotosSelected($event)" />
+      </label>
+    </div>
+  </section>
+
+  <button mat-raised-button color="primary" type="submit" class="save-btn" [disabled]="saving()">
+    @if (saving()) {
+      <mat-progress-spinner diameter="20" mode="indeterminate" />
+    } @else {
+      <mat-icon>save</mat-icon>
+    }
+    Save Assessment
+  </button>
+</form>

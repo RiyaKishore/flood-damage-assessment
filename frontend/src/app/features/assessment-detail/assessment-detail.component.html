@@ -1,0 +1,59 @@
+@if (loading()) {
+  <div class="loading-state">
+    <mat-progress-spinner diameter="32" mode="indeterminate" />
+    <span>Loading assessment...</span>
+  </div>
+} @else if (notFound()) {
+  <div class="not-found">
+    <mat-icon>search_off</mat-icon>
+    <p>Assessment not found. Check your connection and try again.</p>
+    <a mat-stroked-button routerLink="/assessments">Back to My Assessments</a>
+  </div>
+} @else if (assessment(); as assessment) {
+  <div class="detail-card">
+    <div class="detail-header">
+      <h2>{{ assessment.address || 'No address entered' }}</h2>
+      <app-condition-chip [condition]="assessment.condition" />
+    </div>
+
+    <dl class="detail-list">
+      <div class="detail-item">
+        <mat-icon>place</mat-icon>
+        <div><dt>Coordinates</dt><dd>{{ assessment.latitude }}, {{ assessment.longitude }}</dd></div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>pets</mat-icon>
+        <div><dt>Total Chickens</dt><dd>{{ assessment.totalChickens }}</dd></div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>badge</mat-icon>
+        <div><dt>Assessor</dt><dd>{{ assessment.assessorName || '—' }}</dd></div>
+      </div>
+      <div class="detail-item">
+        <mat-icon>schedule</mat-icon>
+        <div><dt>Captured</dt><dd>{{ assessment.capturedAtUtc | date: 'medium' }}</dd></div>
+      </div>
+      @if (assessment.notes) {
+        <div class="detail-item">
+          <mat-icon>notes</mat-icon>
+          <div><dt>Notes</dt><dd>{{ assessment.notes }}</dd></div>
+        </div>
+      }
+    </dl>
+
+    @if (assessment.photos.length > 0) {
+      <h3 class="section-title"><mat-icon>photo_camera</mat-icon> Photos</h3>
+      <div class="photo-gallery">
+        @for (photo of assessment.photos; track photo.id) {
+          <img [src]="photoUrl(photo.id)" alt="Farm photo" />
+        }
+      </div>
+    }
+
+    <div class="actions">
+      <a mat-stroked-button [routerLink]="['/assessments', assessment.id, 'edit']">
+        <mat-icon>edit</mat-icon> Edit
+      </a>
+    </div>
+  </div>
+}
